@@ -1,0 +1,589 @@
+/* Bear Style — Portable Theme Stylesheet
+   Combines Bear App UI surfaces (borderless note rows, soft 11px radii,
+   pill tags, whisper-light #EFEFEF hairlines, Avenir Next typography) with
+   bear/DESIGN.md Red Graphite (light) and Dark Graphite (dark) prose tokens. */
+
+html[data-style="bear"] {
+  --site-accent: #dd4c4f;
+  --site-accent-light: #e56366;
+  --site-accent-dark: #c43c3f;
+  --site-accent-soft: rgb(221 76 79 / 0.09);
+  --site-on-accent: #ffffff;
+  --site-secondary: #f1f2f4;
+  --site-on-secondary: #5c5d60;
+
+  --site-bg: #ffffff;
+  --site-sidebar-bg: #f7f7f7;
+  --site-surface: #ffffff;
+  --site-surface-hover: #f6f7f8;
+  --site-hover-bg: #eceeef;
+  --site-border: #efefef;
+  --site-border-hover: #dcdde0;
+  --site-sidebar-border: 1px solid #efefef;
+
+  --site-text: #444444;
+  --site-text-muted: #8b8c90;
+  --site-text-strong: #2b2c2e;
+  --site-heading: #3a3a3c;
+
+  --site-nav-active-bg: rgb(221 76 79 / 0.09);
+  --site-nav-active-text: #dd4c4f;
+
+  --site-shadow: none;
+  --site-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.08);
+  --site-card-border: 1px solid transparent;
+  --site-card-hover-border: 1px solid transparent;
+  --site-card-hover-transform: none;
+
+  --site-radius-sm: 7px;
+  --site-radius-md: 9px;
+  --site-radius-lg: 11px;
+  --site-radius-xl: 18px;
+  --site-sheet-radius: 0px;
+
+  /* Latin -> Avenir Next, then the system sans, as bear/DESIGN.md lists it;
+     CJK -> LXGW WenKai, the same CJK stack as every other theme. */
+  --site-font:
+    "Avenir Next", "Segoe UI", "Helvetica Neue", "LXGW WenKai",
+    "HarmonyOS Sans SC", sans-serif;
+  --site-font-heading:
+    "Avenir Next", "Segoe UI", "Helvetica Neue", "LXGW WenKai",
+    "HarmonyOS Sans SC", sans-serif;
+  --site-font-mono:
+    "Fira Code", "Roboto Mono", "Maple Mono CN", ui-monospace, SFMono-Regular,
+    Menlo, monospace;
+  --site-font-size: 15px;
+  --site-line-height: 1.75;
+  --site-heading-weight: 600;
+  --site-font-variation: normal;
+
+  --site-link-color: #dd4c4f;
+  --site-link-hover: rgb(221 76 79 / 82%);
+  --site-link-decoration: none;
+  --site-link-underline-color: #dd4c4f;
+  --site-link-underline-offset: 2px;
+
+  --site-code-bg: #f6f7f8;
+  --site-code-text: #222222;
+  --site-selection-bg: rgb(221 76 79 / 0.16);
+  --site-selection-text: inherit;
+
+  /* Bear app surface & tag helpers */
+  --bear-row-hover: #f6f7f8;
+  --bear-card-bg: #f7f8f9;
+  --bear-card-hover: #f0f2f4;
+  --bear-control-bg: #f3f4f6;
+  --bear-control-hover: #e9ebee;
+  --bear-tag-bg: #f1f2f4;
+  --bear-tag-hover: #e5e7eb;
+  --bear-tag-text: #66676b;
+  --bear-tag-accent-bg: rgb(221 76 79 / 0.1);
+  --bear-tag-accent-text: #c93e41;
+  --bear-popover-bg: #ffffff;
+  --bear-popover-border: #eaeaea;
+
+  /* Bear prose tokens */
+  --bear-table-border: #e2e3e5;
+  --bear-table-stripe: #f5f6f8;
+  --bear-image-border: #e5e5e5;
+  --bear-strikethrough: #aaaaaa;
+  --bear-mark-bg: #ffecad;
+  --bear-mark-text: #222222;
+  --bear-highlight-green: #d3ffa4;
+  --bear-highlight-green-text: #1a3200;
+  --bear-icon-external: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5'/%3E%3C/svg%3E");
+
+  color-scheme: light;
+}
+
+html[data-style="bear"][data-mode="dark"] {
+  --site-accent: #44a2e5;
+  --site-accent-light: #63b4ed;
+  --site-accent-dark: #2c88cc;
+  --site-accent-soft: rgb(68 162 229 / 0.15);
+  --site-on-accent: #1d1e1f;
+  --site-secondary: #2f3032;
+  --site-on-secondary: #dfe0e0;
+
+  --site-bg: #1d1e1f;
+  --site-sidebar-bg: #252628;
+  --site-surface: #1d1e1f;
+  --site-surface-hover: #262729;
+  --site-hover-bg: rgb(255 255 255 / 0.06);
+  --site-border: #2c2d2f;
+  --site-border-hover: #3e4044;
+  --site-sidebar-border: 1px solid #2e2f32;
+
+  --site-text: #dfe0e0;
+  --site-text-muted: #98999c;
+  --site-text-strong: #f2f3f5;
+  --site-heading: #ccdbe5;
+
+  --site-nav-active-bg: #36383b;
+  --site-nav-active-text: #e8eaed;
+
+  --site-shadow: none;
+  --site-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.4);
+
+  --site-link-color: #44a2e5;
+  --site-link-hover: #63b4ed;
+  --site-link-underline-color: #44a2e5;
+
+  --site-code-bg: #2a2b2d;
+  --site-code-text: #dfe0e0;
+  --site-selection-bg: #454d56;
+  --site-selection-text: #ffffff;
+
+  --bear-row-hover: #252628;
+  --bear-card-bg: #242527;
+  --bear-card-hover: #2b2c2f;
+  --bear-control-bg: #2a2b2d;
+  --bear-control-hover: #333538;
+  --bear-tag-bg: #2e2f32;
+  --bear-tag-hover: #3b3d41;
+  --bear-tag-text: #b8b9bd;
+  --bear-tag-accent-bg: rgb(68 162 229 / 0.16);
+  --bear-tag-accent-text: #7cc0f0;
+  --bear-popover-bg: #262729;
+  --bear-popover-border: #38393c;
+
+  --bear-table-border: #3a3b3e;
+  --bear-table-stripe: #2a2b2d;
+  --bear-image-border: #3a3b3e;
+  --bear-strikethrough: #98999c;
+  --bear-mark-bg: #215176;
+  --bear-mark-text: #ffffff;
+  --bear-highlight-green: #355f3a;
+  --bear-highlight-green-text: #ffffff;
+
+  color-scheme: dark;
+}
+
+/* Bear App UI chrome — borderless rows, soft tonal cards, pill tags, subtle popovers */
+html[data-style="bear"] .site-mobile-header {
+  border-bottom: 1px solid var(--site-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Borderless Bear note-list rows for blog / projects / notes */
+html[data-style="bear"] .site-card {
+  background-color: transparent;
+  border: none;
+  border-radius: var(--site-radius-lg);
+  box-shadow: none;
+  transition: background-color 0.15s ease;
+}
+
+html[data-style="bear"] .site-card:hover {
+  background-color: var(--bear-row-hover);
+  border: none;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Soft borderless tonal cards for CV education & experience entries */
+html[data-style="bear"] .time-line-container .site-card {
+  background-color: var(--bear-card-bg);
+  padding: 1.25rem 1.4rem;
+}
+
+html[data-style="bear"] .time-line-container .site-card:hover {
+  background-color: var(--bear-card-hover);
+}
+
+/* Whisper-light separators between list items (like Bear's note list), none after last item */
+html[data-style="bear"] ul > li > .divider,
+html[data-style="bear"] ul > .divider {
+  height: 1px;
+  background-color: var(--site-border);
+  margin: 0.45rem 0.75rem;
+}
+
+html[data-style="bear"] ul > li:last-child > .divider {
+  display: none;
+}
+
+/* Dropdown popovers get Bear's native macOS elevation */
+html[data-style="bear"] .dropdown-content {
+  background-color: var(--bear-popover-bg);
+  border-color: var(--bear-popover-border);
+  box-shadow: var(--site-shadow-hover);
+}
+
+/* Soft tonal select dropdowns without harsh outlines */
+html[data-style="bear"] .select.select-bordered {
+  background-color: var(--bear-control-bg);
+  border-color: transparent;
+  border-radius: var(--site-radius-md);
+  color: var(--site-text);
+  transition: background-color 0.15s ease;
+}
+
+html[data-style="bear"] .select.select-bordered:hover {
+  background-color: var(--bear-control-hover);
+}
+
+html[data-style="bear"] .select.select-bordered:focus {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 2px;
+  border-color: transparent;
+}
+
+/* Bear primary buttons: solid accent fill, rounded 9px, gentle hover lighten */
+html[data-style="bear"] .site-btn,
+html[data-style="bear"] .btn-ac {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1.15rem;
+  border: none;
+  border-radius: var(--site-radius-md);
+  background-color: var(--site-accent);
+  color: var(--site-on-accent);
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+  cursor: pointer;
+}
+
+html[data-style="bear"] .site-btn:hover,
+html[data-style="bear"] .btn-ac:hover {
+  background-color: var(--site-accent-light);
+  color: var(--site-on-accent);
+  transform: none;
+  box-shadow: none;
+  opacity: 1;
+}
+
+/* Bear signature pill tags — soft tinted fill, zero boxy borders */
+html[data-style="bear"] .badge {
+  border-radius: 9999px;
+  border-color: transparent;
+  font-weight: 500;
+  padding-inline: 0.65rem;
+  height: 1.45rem;
+  font-size: 0.8rem;
+}
+
+html[data-style="bear"] .badge-outline {
+  background-color: var(--bear-tag-bg);
+  border-color: transparent;
+  color: var(--bear-tag-text);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+html[data-style="bear"] .badge-outline:hover {
+  background-color: var(--bear-tag-hover);
+  color: var(--site-text-strong);
+  opacity: 1;
+}
+
+html[data-style="bear"] .badge-secondary {
+  background-color: var(--bear-tag-accent-bg);
+  border-color: transparent;
+  color: var(--bear-tag-accent-text);
+}
+
+html[data-style="bear"] .badge-primary {
+  background-color: var(--site-accent);
+  border-color: transparent;
+  color: var(--site-on-accent);
+}
+
+/* Sidebar active icon accent in dark mode */
+html[data-style="bear"][data-mode="dark"] .site-menu-active svg {
+  color: var(--site-accent);
+  opacity: 1;
+}
+
+/* Headings */
+html[data-style="bear"] h1,
+html[data-style="bear"] h2,
+html[data-style="bear"] h3,
+html[data-style="bear"] h4,
+html[data-style="bear"] h5,
+html[data-style="bear"] h6 {
+  font-family: var(--site-font-heading);
+  font-weight: var(--site-heading-weight);
+  color: var(--site-heading);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
+/* Bear quiet writing surface for articles (posts, notes, project write-ups) */
+html[data-style="bear"] .prose {
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 51.5em;
+  color: var(--site-text);
+}
+
+html[data-style="bear"] .prose p {
+  text-wrap: pretty;
+}
+
+html[data-style="bear"] .prose h1,
+html[data-style="bear"] .prose h2,
+html[data-style="bear"] .prose h3,
+html[data-style="bear"] .prose h4,
+html[data-style="bear"] .prose h5,
+html[data-style="bear"] .prose h6 {
+  font-weight: var(--site-heading-weight);
+  line-height: 1.8;
+  letter-spacing: 0;
+  color: var(--site-heading);
+}
+
+html[data-style="bear"] .prose h1 {
+  font-size: 2em;
+}
+html[data-style="bear"] .prose h2 {
+  font-size: 1.6em;
+}
+html[data-style="bear"] .prose h3 {
+  font-size: calc(19em / 15);
+}
+html[data-style="bear"] .prose h4 {
+  font-size: calc(17em / 15);
+}
+html[data-style="bear"] .prose h5,
+html[data-style="bear"] .prose h6 {
+  font-size: 1em;
+}
+
+html[data-style="bear"] .prose p,
+html[data-style="bear"] .prose ul,
+html[data-style="bear"] .prose ol,
+html[data-style="bear"] .prose blockquote,
+html[data-style="bear"] .prose pre,
+html[data-style="bear"] .prose table {
+  margin-block: 1.8em;
+}
+
+html[data-style="bear"] .prose ul ul,
+html[data-style="bear"] .prose ul ol,
+html[data-style="bear"] .prose ol ul,
+html[data-style="bear"] .prose ol ol {
+  margin-block: 0;
+}
+
+/* Links: accent color without underline; subtle arrow on external links */
+html[data-style="bear"]
+  .prose
+  a:not(.badge):not(.site-btn):not(.btn-ac):not(.btn) {
+  color: var(--site-accent);
+  text-decoration: none;
+  font-weight: inherit;
+}
+
+html[data-style="bear"]
+  .prose
+  a:not(.badge):not(.site-btn):not(.btn-ac):not(.btn):hover {
+  color: var(--site-accent-light);
+}
+
+html[data-style="bear"]
+  .prose
+  a[href^="http"]:not(.badge):not(.site-btn):not(.btn-ac):not(.btn)::after {
+  content: "";
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-inline: 0.3em;
+  vertical-align: -0.05em;
+  background-color: var(--site-accent);
+  opacity: 0.6;
+  -webkit-mask: var(--bear-icon-external) center / contain no-repeat;
+  mask: var(--bear-icon-external) center / contain no-repeat;
+}
+
+html[data-style="bear"] .prose u {
+  text-decoration-color: var(--site-accent);
+  text-underline-offset: 2px;
+}
+
+html[data-style="bear"] .prose del {
+  color: var(--bear-strikethrough);
+}
+
+html[data-style="bear"] .prose mark {
+  padding: 0.2em;
+  border-radius: 0.2em;
+  background: var(--bear-mark-bg);
+  color: var(--bear-mark-text);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Unordered lists: 4-level marker cycle (circle, ring, diamond, outline diamond) */
+html[data-style="bear"] .prose ul,
+html[data-style="bear"] .prose ol {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+html[data-style="bear"] .prose ul {
+  --bear-list-depth: calc(var(--bear-parent-list-depth, 0) + 1);
+}
+
+html[data-style="bear"] .prose li {
+  --bear-parent-list-depth: var(--bear-list-depth);
+  position: relative;
+  margin-block: 0;
+  padding-inline-start: 2.2em;
+}
+
+html[data-style="bear"] .prose li::marker {
+  content: none;
+}
+
+html[data-style="bear"] .prose ul > li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.6em;
+  top: calc((1.8em - 0.4em) / 2);
+  width: 0.4em;
+  height: 0.4em;
+  border-radius: 50%;
+  background-color: var(--site-accent);
+}
+
+@supports (width: mod(3px, 2px)) {
+  html[data-style="bear"] .prose ul > li::before {
+    --bear-bullet-phase: mod(var(--bear-list-depth, 1) - 1, 4);
+    --bear-bullet-hollow: mod(var(--bear-bullet-phase), 2);
+    --bear-bullet-diamond: round(down, calc(var(--bear-bullet-phase) / 2), 1);
+    top: calc((1.8em - (0.4em - 0.04em * var(--bear-bullet-diamond))) / 2);
+    width: calc(0.4em - 0.04em * var(--bear-bullet-diamond));
+    height: calc(0.4em - 0.04em * var(--bear-bullet-diamond));
+    border: 1px solid var(--site-accent);
+    border-radius: calc(50% * (1 - var(--bear-bullet-diamond)));
+    background-color: color-mix(
+      in srgb,
+      var(--site-accent) calc(100% * (1 - var(--bear-bullet-hollow))),
+      transparent
+    );
+    transform: rotate(calc(45deg * var(--bear-bullet-diamond)));
+  }
+}
+
+html[data-style="bear"] .prose ol {
+  counter-reset: bear-item;
+}
+
+html[data-style="bear"] .prose ol > li {
+  counter-increment: bear-item;
+}
+
+html[data-style="bear"] .prose ol > li::before {
+  content: counter(bear-item) ".";
+  position: absolute;
+  inset-inline-start: 0;
+  width: calc(2.2em - 0.5em);
+  text-align: right;
+  color: var(--site-accent);
+}
+
+/* Blockquotes: 4px rounded accent rule, body text color */
+html[data-style="bear"] .prose blockquote {
+  position: relative;
+  border-inline-start: none;
+  margin-inline-start: 0.6em;
+  padding-inline-start: calc(2.2em - 0.6em);
+  font-style: normal;
+  font-weight: 400;
+  color: var(--site-text);
+}
+
+html[data-style="bear"] .prose blockquote p::before,
+html[data-style="bear"] .prose blockquote p::after {
+  content: none;
+}
+
+html[data-style="bear"] .prose blockquote::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 4px;
+  border-radius: 2px;
+  background-color: var(--site-accent);
+  pointer-events: none;
+}
+
+/* Tables: shaded header and even rows, vertical rules only */
+html[data-style="bear"] .prose table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--bear-table-border);
+  border-radius: 7px;
+  line-height: 1.8;
+  overflow: hidden;
+}
+
+html[data-style="bear"] .prose thead {
+  border-bottom: none;
+}
+
+html[data-style="bear"] .prose tbody tr {
+  border-bottom: none;
+}
+
+html[data-style="bear"] .prose th,
+html[data-style="bear"] .prose td {
+  padding: 0.4em 0.8em;
+  border-inline-end: 1px solid var(--bear-table-border);
+  text-align: center;
+  vertical-align: middle;
+}
+
+html[data-style="bear"] .prose th:last-child,
+html[data-style="bear"] .prose td:last-child {
+  border-inline-end-width: 0;
+}
+
+html[data-style="bear"] .prose th {
+  font-weight: 600;
+  color: var(--site-text);
+  background: var(--bear-table-stripe);
+}
+
+html[data-style="bear"] .prose tbody tr:nth-child(even) {
+  background: var(--bear-table-stripe);
+}
+
+/* Images, code, and horizontal rules */
+html[data-style="bear"] .prose img {
+  border: 1px solid var(--bear-image-border);
+  border-radius: 7px;
+}
+
+html[data-style="bear"] .prose hr {
+  border: 0;
+  border-top: 1px solid var(--site-border);
+}
+
+html[data-style="bear"] .prose :not(pre) > code {
+  font-size: 0.875em;
+  font-weight: 400;
+  color: var(--site-code-text);
+  background: var(--site-code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+}
+
+html[data-style="bear"] .prose :not(pre) > code::before,
+html[data-style="bear"] .prose :not(pre) > code::after {
+  content: none;
+}
+
+html[data-style="bear"] .prose pre {
+  font-size: 0.875em;
+  line-height: 1.75;
+  background: var(--site-code-bg);
+  color: var(--site-code-text);
+  border: none;
+  border-radius: 9px;
+}

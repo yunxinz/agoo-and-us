@@ -1,0 +1,476 @@
+/*
+Theme Name: Agoo and Us
+Theme URI: https://www.yunxin.org/
+Description: The 2005 two-column layout of www.yunxin.org (the theme "Almost Spring" on WordPress 2.0), restyled with the Bear design guideline. The site title and tagline sit on top, the posts in a column on the left, and the sidebar with pages, monthly archives, categories, search, links and feeds on the right. Comments from 2005-2006 are shown as text; new comments use Giscus (see giscus-config.php).
+Author: Zhang Yunxin
+Version: 1.0
+Requires at least: 6.4
+Tested up to: 7.2
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: agoo
+*/
+
+/* ------------------------------------------------------------------
+   Layout. Every color, font and radius below comes from the Bear
+   guideline's --site-* variables (bear-theme.css); nothing is set here.
+   ------------------------------------------------------------------ */
+
+html {
+	background: var(--site-bg);
+	box-sizing: border-box;
+}
+*,
+*::before,
+*::after {
+	box-sizing: inherit;
+}
+
+body {
+	margin: 0;
+	background: var(--site-bg);
+	color: var(--site-text);
+	font-family: var(--site-font);
+	font-size: var(--site-font-size);
+	line-height: var(--site-line-height);
+	-webkit-font-smoothing: antialiased;
+}
+
+a {
+	color: var(--site-link-color);
+	text-decoration: var(--site-link-decoration);
+}
+a:hover {
+	color: var(--site-link-hover);
+}
+
+::selection {
+	background: var(--site-selection-bg);
+	color: var(--site-selection-text);
+}
+
+.site {
+	max-width: 79em;
+	margin: 0 auto;
+	padding: 0 4em;
+}
+
+/* Header: site title, tagline, and the switch between light and dark */
+.site-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 1.2em;
+	padding: 3.6em 0 2.4em;
+}
+.site-title {
+	margin: 0;
+	font-size: 2em;
+	font-weight: var(--site-heading-weight);
+	line-height: 1.8;
+	letter-spacing: 0;
+}
+.site-title a {
+	color: var(--site-heading);
+}
+.site-title a:hover {
+	color: var(--site-link-hover);
+}
+.site-title-inner {
+	font-size: 1.6em;
+}
+.site-tagline {
+	margin: 0;
+	color: var(--site-text-muted);
+}
+.mode-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	align-self: center;
+	width: 2.2em;
+	height: 2.2em;
+	margin-left: auto;
+	padding: 0;
+	border: 1px solid var(--site-border);
+	border-radius: 50%;
+	background: var(--site-sidebar-bg);
+	cursor: pointer;
+}
+.mode-toggle:hover {
+	background: var(--site-hover-bg);
+}
+.mode-toggle[hidden] {
+	display: none;
+}
+.mode-icon {
+	display: block;
+	width: 1em;
+	height: 1em;
+	border: 1px solid var(--site-text);
+	border-radius: 50%;
+	background: linear-gradient(90deg, var(--site-text) 50%, transparent 50%);
+}
+
+/* Two columns: the guideline's 51.5em of text, then the sidebar */
+.site-body {
+	display: grid;
+	grid-template-columns: minmax(0, 51.5em) 15em;
+	column-gap: 4em;
+	align-items: start;
+}
+.site-main {
+	min-width: 0;
+}
+
+/* Posts */
+.post {
+	padding: 2.4em 0;
+	border-top: 1px solid var(--site-border);
+}
+.post:first-child {
+	padding-top: 0.4em;
+	border-top: 0;
+}
+.post-title {
+	margin: 0;
+	font-size: 1.6em;
+	font-weight: var(--site-heading-weight);
+	line-height: 1.8;
+	letter-spacing: 0;
+}
+.post-title a {
+	color: var(--site-heading);
+}
+.post-title a:hover {
+	color: var(--site-link-hover);
+}
+.post-single .post-title {
+	font-size: 2em;
+}
+.post-meta {
+	margin: 0.4em 0 0;
+	color: var(--site-text-muted);
+}
+.post-entry {
+	margin-top: 1.8em;
+}
+.post-entry > :first-child,
+.page .prose > :first-child {
+	margin-top: 0;
+}
+.post-entry > :last-child,
+.page .prose > :last-child {
+	margin-bottom: 0;
+}
+.prose img {
+	max-width: 100%;
+	height: auto;
+}
+.post-tags {
+	margin: 0;
+	color: var(--site-text-muted);
+}
+.post-footer {
+	margin-top: 1.8em;
+	color: var(--site-text-muted);
+}
+.post-author a {
+	color: var(--site-text);
+}
+.post-author a:hover {
+	color: var(--site-link-hover);
+}
+.post-sep {
+	margin: 0 0.6em;
+	color: var(--site-text-muted);
+}
+
+/* Archive headings and standalone pages */
+.archive-title {
+	margin: 0 0 0.4em;
+	color: var(--site-heading);
+}
+.page-title {
+	margin: 0 0 0.2em;
+	color: var(--site-heading);
+}
+.page .prose {
+	margin-top: 1.8em;
+}
+
+/* Between the pages of a list */
+.pagination {
+	margin: 0;
+	padding: 2.4em 0;
+	border-top: 1px solid var(--site-border);
+	text-align: center;
+	color: var(--site-text-muted);
+}
+
+/* Comments: the recovered ones as text, new ones through Giscus */
+.comments {
+	margin-top: 1.8em;
+	padding-top: 2.4em;
+	border-top: 1px solid var(--site-border);
+}
+.comments-title {
+	margin: 0 0 1em;
+	color: var(--site-heading);
+}
+.comments-title-new {
+	margin-top: 2.4em;
+}
+.comment-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.comment {
+	padding: 1.6em 0;
+	border-top: 1px solid var(--site-border);
+}
+.comment:first-child {
+	padding-top: 0;
+	border-top: 0;
+}
+.comment-meta {
+	margin: 0 0 0.6em;
+	color: var(--site-text-muted);
+}
+.comment-meta a {
+	color: var(--site-text);
+	font-weight: var(--site-heading-weight);
+}
+.comment-meta a:hover {
+	color: var(--site-link-hover);
+}
+.comment-meta a[href^="#"] {
+	color: var(--site-text-muted);
+	font-weight: 400;
+}
+.comment-text.prose p {
+	margin-block: 0 0.9em;
+}
+.comment-text.prose p:last-child {
+	margin-bottom: 0;
+}
+.giscus {
+	margin-top: 2.4em;
+}
+.giscus-frame {
+	width: 100%;
+	border: 0;
+}
+
+/* WordPress' own comment form, shown only while Giscus is not configured */
+#commentform {
+	display: flex;
+	flex-direction: column;
+}
+#commentform .comment-form-comment {
+	order: 10;   /* the original form asked for name, email and site first, the text last */
+}
+#commentform .comment-form-cookies-consent {
+	order: 11;
+}
+#commentform .form-submit {
+	order: 12;
+}
+.comment-respond p {
+	margin: 0 0 1em;
+}
+.comment-respond input[type="text"],
+.comment-respond input[type="email"],
+.comment-respond input[type="url"],
+.comment-respond textarea {
+	width: 100%;
+	max-width: 30em;
+	padding: 0.45em 0.8em;
+	border: 1px solid transparent;
+	border-radius: var(--site-radius-md);
+	background: var(--bear-control-bg);
+	color: var(--site-text);
+	font: inherit;
+}
+.comment-respond textarea {
+	max-width: 100%;
+}
+.comment-respond input:focus,
+.comment-respond textarea:focus {
+	outline: 2px solid var(--site-accent);
+	outline-offset: 2px;
+	border-color: transparent;
+}
+.comment-respond label {
+	margin-left: 0.6em;
+	color: var(--site-text-muted);
+}
+.comment-respond .submit {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.45em 1.15em;
+	border: 0;
+	border-radius: var(--site-radius-md);
+	background: var(--site-accent);
+	color: var(--site-on-accent);
+	font: inherit;
+	font-weight: 500;
+	cursor: pointer;
+}
+.comment-respond .submit:hover {
+	background: var(--site-accent-light);
+}
+.comment-respond .logged-in-as,
+.comment-respond .comment-form-cookies-consent {
+	color: var(--site-text-muted);
+}
+
+/* Sidebar: borderless rows that light up on hover, the way the guideline styles note lists */
+.site-sidebar {
+	padding-left: 2em;
+	border-left: 1px solid var(--site-border);
+	font-size: 0.95em;
+	line-height: 1.75;
+}
+.widget {
+	margin: 0 0 2.2em;
+}
+.widget-title {
+	margin: 0 0 0.5em;
+	font-size: 1em;
+	font-weight: var(--site-heading-weight);
+	line-height: 1.75;
+	letter-spacing: 0;
+	color: var(--site-heading);
+}
+.widget ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.widget li a {
+	display: block;
+	margin: 0 -0.7em;
+	padding: 0.26em 0.7em;
+	border-radius: var(--site-radius-sm);
+	color: var(--site-text);
+}
+.widget li a:hover {
+	background: var(--bear-row-hover);
+	color: var(--site-heading);
+}
+.widget li.current a,
+.widget li.current-cat a,
+.widget li.current_page_item a {
+	background: var(--site-nav-active-bg);
+	color: var(--site-nav-active-text);
+}
+#pagefind-search {
+	--pagefind-ui-scale: 0.9;
+	--pagefind-ui-primary: var(--site-accent);
+	--pagefind-ui-text: var(--site-text);
+	--pagefind-ui-background: var(--bear-control-bg);
+	--pagefind-ui-border: transparent;
+	--pagefind-ui-border-width: 0px;
+	--pagefind-ui-border-radius: var(--site-radius-md);
+	--pagefind-ui-image-border-radius: var(--site-radius-sm);
+	--pagefind-ui-font: var(--site-font);
+	--pagefind-ui-tag: var(--site-text-muted);
+}
+
+/* Footer */
+.site-footer {
+	margin-top: 2.4em;
+	padding: 2em 0 4.8em;
+	border-top: 1px solid var(--site-border);
+	color: var(--site-text-muted);
+}
+.site-footer p {
+	margin: 0 0 0.4em;
+}
+.site-footer a {
+	color: var(--site-text-muted);
+}
+.site-footer a:hover {
+	color: var(--site-link-hover);
+}
+
+/* Stand-ins in the imported posts */
+.photo-missing {
+	display: inline-block;
+	min-width: 12em;
+	margin: 2px;
+	padding: 1.6em 1.2em;
+	border: 1px solid var(--site-border);
+	border-radius: var(--site-radius-md);
+	background: var(--site-sidebar-bg);
+	color: var(--site-text-muted);
+	font-size: 0.9em;
+	line-height: 1.8;
+	text-align: center;
+	vertical-align: middle;
+}
+.legacy-video {
+	display: inline-flex;
+	flex-direction: column;
+	justify-content: center;
+	width: 320px;
+	max-width: 100%;
+	height: 240px;
+	margin: 2px;
+	border: 1px solid var(--site-border);
+	border-radius: var(--site-radius-md);
+	background: var(--site-sidebar-bg);
+	color: var(--site-text-muted);
+	text-align: center;
+	vertical-align: top;
+}
+video {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 2px;
+	border: 1px solid var(--bear-image-border);
+	border-radius: var(--site-radius-sm);
+	background: #000;
+}
+
+/* Narrower screens: less margin, a shorter sidebar, then a single column */
+@media (max-width: 76em) {
+	.site {
+		padding: 0 2.5em;
+	}
+	.site-body {
+		grid-template-columns: minmax(0, 1fr) 12.5em;
+		column-gap: 2.5em;
+	}
+	.site-sidebar {
+		padding-left: 1.6em;
+	}
+}
+@media (max-width: 54em) {
+	.site {
+		padding: 0 1.5em;
+	}
+	.site-header {
+		padding: 2em 0 1.6em;
+	}
+	.site-body {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.site-sidebar {
+		margin-top: 1.6em;
+		padding-top: 2em;
+		padding-left: 0;
+		border-left: 0;
+		border-top: 1px solid var(--site-border);
+	}
+	.sidebar-nav {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(12em, 1fr));
+		column-gap: 2em;
+	}
+}
